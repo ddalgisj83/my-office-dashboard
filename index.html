@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#7C5CFF" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="우리 사무실" />
+<meta name="robots" content="noindex, nofollow" />
+<title>우리 사무실</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ───────── 잠금 화면 ───────── -->
+<section id="lock" class="lock" aria-label="잠금 화면">
+  <div class="lock__card">
+    <img class="lock__logo" src="icons/icon-192.png" alt="" width="88" height="88" />
+    <h1 class="lock__title">우리 사무실</h1>
+    <p class="lock__sub">나만의 비밀 사무실이에요.<br />비밀번호를 넣어 주세요.</p>
+
+    <form id="lockForm" autocomplete="off">
+      <label class="sr-only" for="pin">비밀번호</label>
+      <input id="pin" class="lock__input" type="password" inputmode="numeric" pattern="[0-9]*"
+             maxlength="16" placeholder="••••" autocomplete="current-password" enterkeyhint="go" />
+      <button id="unlockBtn" class="btn btn--primary lock__btn" type="submit">열기</button>
+    </form>
+    <p id="lockMsg" class="lock__msg" role="status" aria-live="polite"></p>
+    <p class="lock__foot">🔒 일정·메일은 암호화되어 있어<br />비밀번호 없이는 아무것도 보이지 않아요.</p>
+  </div>
+</section>
+
+<!-- ───────── 앱 ───────── -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="topbar__left">
+      <span class="topbar__title" id="headerTitle">우리 사무실</span>
+      <span class="topbar__time" id="updatedAt">불러오는 중…</span>
+    </div>
+    <div class="topbar__right">
+      <button id="refreshBtn" class="iconbtn" type="button" aria-label="새로고침" title="새로고침">↻</button>
+      <button id="lockBtn" class="iconbtn" type="button" aria-label="잠금" title="잠금">🔒</button>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+
+    <!-- 1. 우리 사무실 -->
+    <section class="tab" id="tab-office" data-tab="office">
+      <div class="greet">
+        <p class="greet__hello" id="greetHello">안녕하세요</p>
+        <p class="greet__date" id="greetDate"></p>
+      </div>
+
+      <div class="office">
+        <img class="office__bg" src="icons/office_bg.png" alt="층마다 캐릭터가 일하는 우리 사무실 그림" />
+        <button class="floor floor--top" data-jump="todos" type="button">
+          <span class="floor__label">3층 · 공부방</span>
+          <span class="floor__num" id="floorTodoNum">–</span>
+          <span class="floor__unit">남은 할 일</span>
+        </button>
+        <button class="floor floor--mid" data-jump="mails" type="button">
+          <span class="floor__label">2층 · 메일책상</span>
+          <span class="floor__num" id="floorMailNum">–</span>
+          <span class="floor__unit">주요 메일</span>
+        </button>
+        <button class="floor floor--low" data-jump="events" type="button">
+          <span class="floor__label">1층 · 접수처</span>
+          <span class="floor__num" id="floorEventNum">–</span>
+          <span class="floor__unit">오늘 일정</span>
+        </button>
+      </div>
+
+      <ul class="chat" id="officeChat"></ul>
+
+      <div class="sectionhead" id="routinesHead" hidden>
+        <span class="sectionhead__t">🔄 오늘의 자동 업데이트</span>
+        <span class="sectionhead__n" id="routinesCount"></span>
+      </div>
+      <div id="routinesList" class="routines" hidden></div>
+
+      <div class="card card--muted install" id="installTip" hidden>
+        <p class="install__t">📲 홈 화면에 앱처럼 두기</p>
+        <p class="install__d" id="installDesc">브라우저 메뉴(⋮)에서 <b>홈 화면에 추가</b>를 누르면 아이콘으로 열 수 있어요.</p>
+        <div class="install__acts">
+          <button class="btn btn--primary install__btn" id="installBtn" type="button" hidden>앱으로 설치</button>
+          <button class="linkbtn" id="installClose" type="button">닫기</button>
+        </div>
+      </div>
+
+      <p class="hint">매일 아침 브리핑할 때 이 화면도 새 데이터로 바뀌어요. 앱을 열면 항상 최신 상태를 불러옵니다.</p>
+    </section>
+
+    <!-- 2. 일정 -->
+    <section class="tab" id="tab-events" data-tab="events" hidden>
+      <h2 class="sr-only">일정</h2>
+      <div id="eventsList"></div>
+    </section>
+
+    <!-- 3. 할 일 -->
+    <section class="tab" id="tab-todos" data-tab="todos" hidden>
+      <h2 class="sr-only">할 일</h2>
+      <div class="rowline">
+        <span id="todoProgress" class="rowline__text"></span>
+        <button id="clearDone" class="linkbtn" type="button">완료 숨기기</button>
+      </div>
+      <details class="routmini" id="routMini" hidden>
+        <summary>🔄 자동 업데이트 루틴 <span class="routmini__cnt" id="routMiniCnt"></span></summary>
+        <div id="routMiniList"></div>
+      </details>
+      <div id="todosList"></div>
+    </section>
+
+    <!-- 4. 메일 -->
+    <section class="tab" id="tab-mails" data-tab="mails" hidden>
+      <h2 class="sr-only">메일</h2>
+      <div class="chips" id="mailFilters">
+        <button class="chip chip--on" data-filter="all" type="button">전체</button>
+        <button class="chip" data-filter="naver" type="button">네이버</button>
+        <button class="chip" data-filter="gmail" type="button">Gmail</button>
+        <button class="chip" data-filter="important" type="button">중요</button>
+      </div>
+      <div id="mailsList"></div>
+    </section>
+
+  </main>
+
+  <nav class="nav" aria-label="탭 이동">
+    <button class="nav__item nav__item--on" data-tab="office" type="button"><span class="nav__ico">🏢</span><span class="nav__txt">사무실</span></button>
+    <button class="nav__item" data-tab="events" type="button"><span class="nav__ico">📅</span><span class="nav__txt">일정</span></button>
+    <button class="nav__item" data-tab="todos" type="button"><span class="nav__ico">✅</span><span class="nav__txt">할 일</span></button>
+    <button class="nav__item" data-tab="mails" type="button"><span class="nav__ico">✉️</span><span class="nav__txt">메일</span></button>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+/* 우리 사무실 — 모바일 대시보드 스타일 */
+:root {
+  --bg: #f6f2ff;
+  --card: #ffffff;
+  --ink: #2c2440;
+  --ink-2: #6b6285;
+  --ink-3: #9a93ad;
+  --line: #ece7f7;
+  --primary: #7c5cff;
+  --primary-dark: #5f43d6;
+  --primary-soft: #efeaff;
+  --peach: #ffd9a0;
+  --mint: #c9f0e2;
+  --danger: #e2557b;
+  --radius: 18px;
+  --shadow: 0 6px 18px rgba(76, 56, 140, 0.08);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* hidden 속성이 항상 이기도록 (display:flex 등 author 규칙보다 우선) */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+    "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ───── 잠금 화면 ───── */
+.lock {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 20px calc(24px + var(--safe-b));
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #e8ddff 0%, rgba(232,221,255,0) 60%),
+    linear-gradient(180deg, #f7f3ff 0%, #f1ebff 100%);
+}
+.lock__card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border-radius: 26px;
+  padding: 30px 22px 22px;
+  box-shadow: 0 18px 40px rgba(76, 56, 140, 0.14);
+  text-align: center;
+}
+.lock__logo { border-radius: 22px; box-shadow: var(--shadow); }
+.lock__title { margin: 14px 0 4px; font-size: 21px; letter-spacing: -0.4px; }
+.lock__sub { margin: 0 0 20px; color: var(--ink-2); font-size: 13.5px; line-height: 1.6; }
+.lock__input {
+  width: 100%;
+  padding: 15px 16px;
+  font-size: 22px;
+  letter-spacing: 10px;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fbf9ff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.lock__input:focus { border-color: var(--primary); background: #fff; }
+.lock__input::placeholder { letter-spacing: 6px; color: #cfc8e2; }
+.lock__btn { width: 100%; margin-top: 12px; }
+.lock__msg { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: var(--danger); }
+.lock__foot { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+.shake { animation: shake 0.32s ease-in-out 2; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ───── 버튼 ───── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 0; border-radius: 14px; padding: 14px 18px;
+  font-size: 15.5px; font-weight: 700; font-family: inherit;
+  cursor: pointer; transition: transform 0.08s, background 0.15s;
+}
+.btn:active { transform: scale(0.985); }
+.btn--primary { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(124, 92, 255, 0.3); }
+.btn--primary:disabled { background: #c3b7f0; box-shadow: none; }
+.iconbtn {
+  width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink-2); font-size: 16px; line-height: 1;
+  cursor: pointer; display: grid; place-items: center;
+}
+.iconbtn:active { background: var(--primary-soft); }
+.linkbtn {
+  border: 0; background: none; color: var(--primary-dark);
+  font-size: 12.5px; font-weight: 700; font-family: inherit; padding: 4px 2px; cursor: pointer;
+}
+
+/* ───── 앱 셸 ───── */
+.app { min-height: 100dvh; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 16px 10px;
+  background: rgba(246, 242, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(236, 231, 247, 0.8);
+}
+.topbar__left { display: flex; flex-direction: column; min-width: 0; }
+.topbar__title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+.topbar__time { font-size: 11px; color: var(--ink-3); }
+.topbar__right { display: flex; gap: 8px; }
+
+.main {
+  flex: 1;
+  padding: 14px 16px calc(96px + var(--safe-b));
+  max-width: 640px; width: 100%; margin: 0 auto;
+}
+
+/* ───── 인사 ───── */
+.greet { padding: 2px 2px 12px; }
+.greet__hello { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+.greet__date { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); }
+
+/* ───── 우리 사무실 ───── */
+.office { position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+.office__bg { display: block; width: 100%; height: auto; }
+
+.floor {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px;
+  padding: 7px 9px;
+  min-width: 92px;
+  border: 0; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(60, 40, 110, 0.16);
+  font-family: inherit; color: var(--ink);
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  transition: transform 0.12s;
+}
+.floor:active { transform: scale(0.96); }
+.floor__label { font-size: 9.5px; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.2px; }
+.floor__num { font-size: 21px; font-weight: 900; line-height: 1.1; letter-spacing: -0.5px; }
+.floor__unit { font-size: 9.5px; color: var(--ink-2); }
+.floor--top { top: 13%; right: 6%; }
+.floor--mid { top: 39%; left: 5%; }
+.floor--low { bottom: 15%; right: 6%; }
+
+/* ───── 캐릭터 한마디 ───── */
+.chat { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.chat__row {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--card); border-radius: 16px; padding: 11px 13px; box-shadow: var(--shadow);
+}
+.chat__ico {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 15px;
+  background: var(--primary-soft);
+}
+.chat__body { min-width: 0; }
+.chat__who { font-size: 10.5px; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.2px; }
+.chat__say { font-size: 13px; color: var(--ink); line-height: 1.45; }
+.chat__say b { color: var(--primary-dark); }
+
+.hint {
+  margin: 14px 2px 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.6;
+}
+
+/* ───── 공통 카드 ───── */
+.sectionhead {
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 20px 2px 8px;
+}
+.sectionhead:first-child { margin-top: 4px; }
+.sectionhead__t { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; }
+.sectionhead__n { font-size: 11.5px; color: var(--ink-3); }
+.dayline {
+  margin: 12px 4px 6px; font-size: 11.5px; font-weight: 800; color: var(--ink-2);
+  letter-spacing: -0.2px;
+}
+
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 13px 14px;
+  box-shadow: var(--shadow); margin-bottom: 10px;
+}
+.card--muted { background: #fbf9ff; box-shadow: none; border: 1px dashed var(--line); }
+
+.rowline {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 2px 2px 10px;
+}
+.rowline__text { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+
+/* 일정 */
+.ev { display: flex; gap: 12px; }
+.ev__time {
+  flex: 0 0 58px; text-align: right;
+  font-size: 12.5px; font-weight: 800; color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+.ev__body { min-width: 0; flex: 1; }
+.ev__title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.3px; }
+.ev__meta { margin-top: 2px; font-size: 11.5px; color: var(--ink-2); }
+.ev__desc { margin-top: 5px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.ev--now { border-left: 4px solid var(--primary); }
+.ev--past { opacity: 0.55; }
+
+.badge {
+  display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 7px;
+  font-size: 9.5px; font-weight: 800; vertical-align: 1px;
+  background: var(--peach); color: #8a5a10;
+}
+.badge--mail { background: var(--mint); color: #1d6b56; }
+
+/* 할 일 */
+.todo { display: flex; gap: 12px; align-items: flex-start; }
+.todo__box {
+  flex: 0 0 auto; width: 24px; height: 24px; margin-top: 1px;
+  border-radius: 8px; border: 2px solid #d8d0ef; background: #fff;
+  display: grid; place-items: center; font-size: 14px; color: #fff;
+  cursor: pointer;
+}
+.todo__box--on { background: var(--primary); border-color: var(--primary); }
+.todo--done .todo__title { text-decoration: line-through; color: var(--ink-3); }
+.todo--done { opacity: 0.7; }
+.todo__body { min-width: 0; flex: 1; }
+.todo__title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.3px; }
+.todo__meta { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.todo__note { margin-top: 5px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+.dday {
+  padding: 1px 7px; border-radius: 8px; font-size: 10.5px; font-weight: 800;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.dday--hot { background: #ffe4ec; color: var(--danger); }
+
+/* 메일 */
+.chips { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; padding: 7px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  font-size: 12.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.chip--on { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.mail__top { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+.mail__account {
+  padding: 1px 7px; border-radius: 7px; font-size: 9.5px; font-weight: 800;
+  background: #eaf2ff; color: #2f5aa8;
+}
+.mail__account--naver { background: #e9fbf0; color: #1b7a45; }
+.mail__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+.mail__date { margin-left: auto; font-size: 10.5px; color: var(--ink-3); }
+.mail__sub { font-size: 13.5px; font-weight: 700; letter-spacing: -0.25px; }
+.mail__from { margin-top: 1px; font-size: 11px; color: var(--ink-2); }
+.mail__sum { margin-top: 6px; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+
+.empty { padding: 26px 10px; text-align: center; color: var(--ink-3); font-size: 13px; }
+
+#todosList.hide-done .todo--done { display: none; }
+
+/* 홈 화면 설치 안내 */
+.install { margin-top: 14px; }
+.install__t { margin: 0; font-size: 13.5px; font-weight: 800; }
+.install__d { margin: 5px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+.install__acts { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.install__btn { padding: 9px 14px; font-size: 13px; border-radius: 12px; }
+
+/* ───── 하단 탭 ───── */
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 6px 6px calc(6px + var(--safe-b));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+}
+.nav__item {
+  border: 0; background: none; padding: 6px 2px 5px; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: inherit; color: var(--ink-3); cursor: pointer;
+}
+.nav__ico { font-size: 19px; line-height: 1; filter: grayscale(1) opacity(0.55); transition: filter 0.15s; }
+.nav__txt { font-size: 10px; font-weight: 700; letter-spacing: -0.2px; }
+.nav__item--on { background: var(--primary-soft); color: var(--primary-dark); }
+.nav__item--on .nav__ico { filter: none; }
+
+/* 넓은 화면(PC, 마우스 있는 환경)에서만 폰 폭으로 가운데 정렬.
+   터치 기기(폰)는 뷰포트 폭과 관계없이 아래 블록에서 항상 전체 폭을 쓴다. */
+@media (min-width: 720px) and (pointer: fine) {
+  .nav {
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: 640px; border-radius: 22px 22px 0 0;
+    border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  }
+  .main { padding-left: 20px; padding-right: 20px; }
+}
+
+/* 폰·터치 기기: 브라우저가 뷰포트를 넓게(데스크톱 폭) 잡아도
+   하단 탭바와 본문이 항상 화면 폭에 꽉 차도록 강제한다. */
+@media (pointer: coarse) {
+  .nav {
+    left: 0; right: 0; transform: none;
+    width: auto; border-radius: 0;
+    border-left: 0; border-right: 0;
+  }
+  .main { max-width: none; }
+  .greet__hello { font-size: 21px; }
+  .todo__box { width: 28px; height: 28px; }
+  .nav__ico { font-size: 21px; }
+  .nav__txt { font-size: 11px; }
+}
+
+/* ───── 🔄 오늘의 자동 업데이트 (루틴) ───── */
+.routines { display: grid; gap: 10px; }
+.rout { margin-bottom: 0; }
+.rout__top { display: flex; align-items: center; gap: 8px; }
+.rout__ico { font-size: 18px; line-height: 1; }
+.rout__title { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.3px; }
+.rout__prog {
+  flex: 0 0 auto; padding: 2px 8px; border-radius: 9px;
+  font-size: 10.5px; font-weight: 800; white-space: nowrap;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.rout__status { margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
+.rout__next { margin-top: 3px; font-size: 11.5px; color: var(--ink-2); }
+.rout__next b { color: var(--primary-dark); }
+.rout__acts { display: flex; gap: 7px; margin-top: 10px; }
+.rout__btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 13px; border-radius: 12px; text-decoration: none;
+  background: var(--primary); color: #fff; font-size: 12px; font-weight: 800;
+}
+.rout__btn:active { transform: scale(0.97); }
+.rout__btn--ghost { background: #fff; color: var(--primary-dark); border: 1px solid var(--line); }
+
+.routmini {
+  margin: 0 0 12px; padding: 11px 14px;
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.routmini summary { font-size: 13px; font-weight: 800; color: var(--primary-dark); cursor: pointer; }
+.routmini summary::marker { color: var(--primary); }
+.routmini__cnt { font-size: 11px; color: var(--ink-3); font-weight: 700; }
+.routmini__row {
+  display: flex; align-items: baseline; gap: 8px;
+  padding-top: 9px; font-size: 12px;
+}
+.routmini__row + .routmini__row { border-top: 1px solid var(--line); margin-top: 9px; }
+.routmini__ico { flex: 0 0 auto; }
+.routmini__t { flex: 0 0 auto; font-weight: 700; white-space: nowrap; }
+.routmini__s { min-width: 0; font-size: 11px; color: var(--ink-2); line-height: 1.5; }

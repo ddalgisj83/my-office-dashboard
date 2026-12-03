@@ -1,0 +1,7 @@
+# 평문 개인정보는 절대 올리지 않는다
+*.raw.json
+raw_data.json
+raw/
+art/
+.pin
+*.map
